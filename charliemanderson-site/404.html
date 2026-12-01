@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>charliemanderson</title>
+<script>
+  // Sends old Squarespace links to the matching page on the new site
+  var map = {
+    'work': 'work',
+    'super-shred-showdown': 'super-shred-showdown',
+    'super-shred-showdown-1-1': 'that-summer-night',
+    'super-shred-showdown-1': 'dig-n-crawl',
+    'dragon-boat-derby': 'dragon-boat-derby',
+    'knock-on-wood': 'knock-on-wood',
+    'dragon-boat-derby-1': 'arcane-live-show'
+  };
+  var path = location.pathname.replace(/^\/+|\/+$/g, '');
+  location.replace('/' + (map[path] ? '#' + map[path] : ''));
+</script></head><body></body></html>

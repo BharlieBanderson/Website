@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>charliemanderson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet portfolio, the work does the talking
+   IDEA: a reel case: one screen, then the shelf of projects
+   PICTURE: the demo reel, full width, first thing you see
+   COLOUR and TYPE: white / near-black, one accent on hover; Archivo
+   LAYOUT: header, view, footer; work as a 3-up grid, 1-up on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--ph:light-dark(#f3f3f3,#181818);--acc:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:28px;padding-bottom:28px}
+.logo{font-weight:700;font-size:20px;font-stretch:112%}
+nav{display:flex;gap:24px}
+nav a{padding:10px 0;font-size:17px}
+nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+nav a:hover,.logo:hover{color:var(--acc)}
+
+main{flex:1}
+.media{position:relative;width:100%;aspect-ratio:16/9;background:var(--ph);overflow:hidden}
+.media iframe,.media video,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.media video{object-fit:contain;background:#000}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;border:1px dashed var(--line)}
+
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-stretch:112%;font-weight:800;margin:36px 0 8px;text-wrap:balance}
+.hero p{margin:0 0 56px;color:var(--mute);font-size:17px}
+
+h2{font-size:22px;font-weight:700;margin:40px 0 18px}
+h2:first-child{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-bottom:24px}
+.card .media{aspect-ratio:4/3}
+.card .media img{transition:transform .4s ease}
+.card:hover .media img{transform:scale(1.03)}
+.card span{display:block;margin-top:10px;font-weight:600}
+.card:hover span{color:var(--acc)}
+.card.nolink{cursor:default}
+
+.proj h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-stretch:112%;font-weight:800;margin:8px 0 6px}
+.proj .role{color:var(--mute);margin:0 0 28px}
+.proj .media{margin-bottom:22px}
+.cover{display:block;width:100%;height:auto;margin-bottom:22px}
+.itch{margin-bottom:28px}
+.itch .ph{position:relative;height:167px;max-width:552px}
+.itch iframe{display:block;width:100%;max-width:552px;height:167px;border:0}
+.itch a{display:inline-block;margin-top:8px;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.back{display:inline-block;padding:10px 0;color:var(--mute)}
+.back:hover{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:20px;margin:6px 0 40px}
+.links a{text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+
+footer{border-top:1px solid var(--line);margin-top:56px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-top:28px;padding-bottom:36px}
+footer .mail{font-weight:600}
+footer .soc{display:flex;gap:22px}
+footer a:hover{color:var(--acc)}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.gal{grid-template-columns:minmax(0,1fr)}.hero h1{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.card .media img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">charliemanderson</a>
+    <nav><a href="#work" id="nav-work">Work</a></nav>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer>
+  <div class="wrap">
+    <span class="mail">charlie.m.anderson@gmail.com</span>
+    <div class="soc">
+      <a href="https://soundcloud.com/sunspotwave">SoundCloud</a>
+      <a href="https://sunspotwave.itch.io">itch.io</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- EDIT HERE ----------
+   video: a YouTube/Vimeo embed URL (https://www.youtube.com/embed/ID)
+          or a video file path (reel.mp4)
+   thumb: image for the Work grid
+   images: extra images shown on the project page
+   itch: itch.io embed URL (https://itch.io/embed/GAMEID) + itchUrl: the game's page
+   links: [label, url] pairs (Steam, itch.io, etc.)            */
+const REEL = 'media/reel.mp4';
+const REEL_POSTER = 'media/reel-poster.webp';
+
+const PROJECTS = [
+  {id:'rune-and-rivalry',    title:'Rune & Rivalry',               cat:'Games', role:'Composition, foley, audio programming', thumb:'media/rune-and-rivalry.webp'},
+  {id:'super-shred-showdown',title:'Super Shred Showdown DX Verse 1', cat:'Games', role:'Composition, foley, audio programming',
+     thumb:'media/super-shred-showdown.webp', itch:'https://itch.io/embed/4516270', itchUrl:'https://potatowzrd.itch.io/super-shred-showdown'},
+  {id:'that-summer-night',   title:'That Summer Night',            cat:'Games', thumb:'media/that-summer-night.webp',
+     itch:'https://itch.io/embed/3868307', itchUrl:'https://sunspotwave.itch.io/that-summer-night'},
+  {id:'dig-n-crawl',         title:"Dig 'n Crawl",                 cat:'Games', role:'Composition, foley, audio programming',
+     thumb:'media/dig-n-crawl.webp', itch:'https://itch.io/embed/5035098', itchUrl:'https://m4niek.itch.io/dign-crawl'},
+  {id:'dragon-boat-derby',   title:'Dragon Boat Derby',            cat:'Games', thumb:'media/dragon-boat-derby.webp'},
+  {id:'knock-on-wood',       title:'Knock on Wood',                cat:'Games', role:'Composition, foley, audio programming', thumb:'media/knock-on-wood.webp'},
+  {id:'planetary-project',   title:'Planetary Project',            cat:'Other', role:'Score',
+     thumb:'media/planetary-project.webp', video:'media/planetary-project.mp4'},
+  {id:'arcane-live-show',    title:'Arcane Live Show',             cat:'Other', thumb:'media/arcane-live-show.webp'},
+];
+/* -------------------------------- */
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isFile = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u);
+
+const media = (src, label, poster) => {
+  if (!src) return `<div class="media"><div class="ph">${esc(label)}</div></div>`;
+  if (isFile(src)) return `<div class="media"><video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video></div>`;
+  return `<div class="media"><iframe src="${esc(src)}" title="${esc(label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+};
+const img = (src, alt) => src
+  ? `<div class="media"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>`
+  : `<div class="media"><div class="ph">${esc(alt)}</div></div>`;
+
+const itchEmbed = p => {
+  if (!p.itch) return `<div class="itch"><div class="ph">itch.io embed</div></div>`;
+  return `<div class="itch"><iframe src="${esc(p.itch)}" title="${esc(p.title)} on itch.io" width="552" height="167" frameborder="0"></iframe>
+    ${p.itchUrl ? `<a href="${esc(p.itchUrl)}">Play ${esc(p.title)} on itch.io</a>` : ''}</div>`;
+};
+
+const home = () => `
+  <section class="wrap hero">
+    ${media(REEL, 'Demo reel', REEL_POSTER)}
+    <h1>Charlie Anderson</h1>
+    <p>Sound Designer, Composer, &amp; Programmer based out of Burlington, VT</p>
+  </section>`;
+
+const work = () => {
+  const cats = [...new Set(PROJECTS.map(p => p.cat))];
+  return `<section class="wrap">` + cats.map(c => `
+    <h2>${esc(c)}</h2>
+    <div class="grid">${PROJECTS.filter(p => p.cat === c).map(p => `
+      <a class="card" href="#${esc(p.id)}">
+        ${img(p.thumb, p.title)}
+        <span>${esc(p.title)}</span>
+      </a>`).join('')}
+    </div>`).join('') + `</section>`;
+};
+
+const project = p => `
+  <section class="wrap proj">
+    <a class="back" href="#work">&larr; Work</a>
+    <h1>${esc(p.title)}</h1>
+    ${p.role ? `<p class="role">${esc(p.role)}</p>` : '<p class="role"></p>'}
+    ${'itch' in p ? itchEmbed(p) : p.video ? media(p.video, 'Video') : p.thumb ? `<img class="cover" src="${esc(p.thumb)}" alt="${esc(p.title)}">` : ''}
+    ${(p.images || []).length ? `<div class="gal">${p.images.map(s => img(s, p.title)).join('')}</div>` : ''}
+    ${(p.links || []).length ? `<div class="links">${p.links.map(([l,u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('')}</div>` : ''}
+  </section>`;
+
+const view = document.getElementById('view');
+const navWork = document.getElementById('nav-work');
+
+const route = () => {
+  const h = location.hash.slice(1);
+  const p = PROJECTS.find(x => x.id === h);
+  if (h === 'work') view.innerHTML = work();
+  else if (p) view.innerHTML = project(p);
+  else view.innerHTML = home();
+  const onWork = h === 'work' || !!p;
+  onWork ? navWork.setAttribute('aria-current', 'page') : navWork.removeAttribute('aria-current');
+  document.title = p ? `${p.title} — charliemanderson` : h === 'work' ? 'Work — charliemanderson' : 'charliemanderson';
+  window.scrollTo(0, 0);
+};
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
