@@ -117,6 +117,7 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <a class="mail" href="mailto:charlie.m.anderson280@gmail.com">charlie.m.anderson280@gmail.com</a>
     <div class="soc">
+      <a href="https://www.linkedin.com/in/charliemanderson/">LinkedIn</a>
       <a href="https://soundcloud.com/sunspotwave">SoundCloud</a>
       <a href="https://sunspotwave.itch.io">itch.io</a>
     </div>
@@ -138,6 +139,7 @@ footer a:hover{color:var(--acc)}
    itchLink: [label, url] for the link under the embed
    links:  [label, url] pairs (Steam, SoundCloud, etc.)            */
 const EMAIL = 'charlie.m.anderson280@gmail.com';
+const RESUME = 'media/charlie-anderson-resume.pdf';
 const REEL = 'media/reel.mp4';
 const REEL_SFX = 'media/reel-sound-design.mp4';
 const REEL_POSTER = 'media/reel-poster.webp';
@@ -145,14 +147,14 @@ const FEATURED = ['rune-and-rivalry', 'super-shred-showdown', 'knock-on-wood'];
 
 const PROJECTS = [
   {id:'rune-and-rivalry', title:'Rune & Rivalry', cat:'Games',
-     role:'Sound design, composition, audio programming', tools:'Unity, FMOD',
+     role:'Lead sound design, composition, audio programming', tools:'Unity, FMOD',
      desc:"A top-down couch competitive game where you select your spells, drift horses, and try to defeat your opponent in the grande melee.",
-     did:['Designed the sounds for spells, explosions, horses and UI', 'Wrote the music', 'Put it all in the game with FMOD'],
+     did:['Designed all the sound effects, from spells and explosions to horses and UI', 'Wrote all the music', 'Built the audio system with FMOD'],
      thumb:'media/thumbs/rune-and-rivalry.webp', video:'media/clips/rune-and-rivalry.mp4'},
   {id:'super-shred-showdown', title:'Super Shred Showdown DX Verse 1', cat:'Games',
      role:'Sound design, composition, audio programming', tools:'Unity, FMOD',
      desc:"A rhythm boss-battler where you dodge and attack on beat to defeat Goliariff.",
-     did:["Designed the sounds for the boss's attacks, hits and UI", 'Wrote the music you dodge and attack to', 'Put it all in the game with FMOD'],
+     did:["Designed all the sound effects, including the boss's attacks, hits and UI", 'Wrote the music you dodge and attack to', 'Built the rhythm sound system with FMOD'],
      thumb:'media/thumbs/super-shred-showdown.webp', video:'media/clips/super-shred-showdown.mp4',
      itch:'https://itch.io/embed/4516270', itchLink:['Play Super Shred Showdown on itch.io', 'https://potatowzrd.itch.io/super-shred-showdown']},
   {id:'knock-on-wood', title:'Knock on Wood', cat:'Games',
@@ -164,9 +166,9 @@ const PROJECTS = [
      thumb:'media/thumbs/knock-on-wood.webp', video:'media/clips/knock-on-wood.mp4',
      download:['Download for Windows (72 MB)', 'https://github.com/BharlieBanderson/Website/releases/download/builds/knockonwood_windowsbuild.zip']},
   {id:'dig-n-crawl', title:"Dig 'n Crawl", cat:'Games',
-     role:'Sound design, composition, audio programming',
+     role:'Sound design, composition, audio programming', tools:'Godot',
      desc:"A submission for GBJam where you play as Sugi, trying to unearth ancient artefacts.",
-     did:['Designed the sounds for digging, items and UI', 'Wrote the music', 'Programmed the audio'],
+     did:['Made all the sound effects and music within retro limits to suit the jam', 'Implemented the audio in Godot'],
      thumb:'media/thumbs/dig-n-crawl.webp', video:'media/clips/dig-n-crawl.mp4',
      itch:'https://itch.io/embed/5035098', itchLink:["Play Dig 'n Crawl on itch.io", 'https://m4niek.itch.io/dign-crawl']},
   {id:'dragon-boat-derby', title:'Dragon Boat Derby', cat:'Games',
@@ -237,7 +239,7 @@ const home = sfx => `
     <h1>Charlie Anderson</h1>
     <div class="intro">
       <p>Game sound designer and composer who implements. I design sound and music, then build it into the game with FMOD or Wwise in Unity, Unreal or Godot.</p>
-      <p>I'm based in Burlington, VT, looking for audio roles in the games industry and open to freelance work. <a href="#hire">Hire me</a> or email ${mail()}.</p>
+      <p>I'm based in Burlington, VT, looking for audio roles in the games industry and open to freelance work. See my <a href="${RESUME}">résumé</a>, <a href="#hire">hire me</a>, or email ${mail()}.</p>
     </div>
     <dl class="facts">
       <dt>Audio tools</dt><dd>FMOD, Wwise, Unreal MetaSounds</dd>
@@ -258,10 +260,10 @@ const hire = () => `
   <section class="wrap">
     <h1>Hire me</h1>
     <div class="text">
-      <p>I'm Charlie, a sound designer, composer and audio programmer in Burlington, VT. I'm looking for an audio role at a game studio, and I take on freelance work too.</p>
+      <p>I'm Charlie, a sound designer, composer and audio programmer in Burlington, VT. I'm looking for an audio role at a game studio, and I take on freelance work too. I'm studying Game Sound Design at Champlain College and graduate in May 2027.</p>
       <p>I've mostly worked on game jams and small team games, usually making the sounds, writing the music and getting both running in the engine. I use FMOD, Wwise and MetaSounds, and I've worked in Unity, Unreal and Godot. Outside of games, I've scored an animated short and handled the audio for a live Arcane watch party.</p>
       <h2>Studio roles</h2>
-      <p>If you're hiring for sound design, the <a href="#sound-design">sound design reel</a> is the quickest way to hear what I do. The <a href="#home">full reel</a> adds my music, and the <a href="#work">project pages</a> say exactly what I did on each game.</p>
+      <p>If you're hiring for sound design, the <a href="#sound-design">sound design reel</a> is the quickest way to hear what I do. The <a href="#home">full reel</a> adds my music, and the <a href="#work">project pages</a> say exactly what I did on each game. My <a href="${RESUME}">résumé (PDF)</a> has the rest.</p>
       <h2>Freelance</h2>
       <p>Tell me about your game, the engine it's in, what you need and when you need it. The price depends on how much audio there is and whether I'm implementing it, so I'll send you a quote once I know more.</p>
       <p>Either way, email me at ${mail()}.</p>
